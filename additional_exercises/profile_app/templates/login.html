@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Login{% endblock %}
+{% block heading %}Account Login{% endblock %}
+
+{% block content %}
+
+<div class="auth-card">
+
+    <h2>Welcome Back</h2>
+
+    <p class="muted">
+        Sign in to manage your academic profile.
+    </p>
+
+    <form method="POST">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label>Username</label>
+
+        <input type="text"
+               name="username"
+               placeholder="Enter username"
+               required>
+
+        <label>Password</label>
+
+        <input type="password"
+               name="password"
+               placeholder="Enter password"
+               required>
+
+        <button type="submit">Sign In</button>
+
+    </form>
+
+    <p>
+        No account yet?
+
+        <a href="{{ url_for('register') }}">
+            Create account
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}

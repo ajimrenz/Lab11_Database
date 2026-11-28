@@ -12,3 +12,4 @@ instance/
 *.sqlite
 *.sqlite3
 static/uploads/
+additional_exercises/profile_app/static/uploads/

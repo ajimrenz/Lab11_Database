@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Register{% endblock %}
+{% block heading %}Create Account{% endblock %}
+
+{% block content %}
+
+<div class="auth-card">
+
+    <h2>Account Registration</h2>
+
+    <p class="muted">
+        Create your profile management account.
+    </p>
+
+    <form method="POST">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label>Display Name</label>
+
+        <input type="text"
+               name="display_name"
+               maxlength="100"
+               required>
+
+        <label>Username</label>
+
+        <input type="text"
+               name="username"
+               maxlength="50"
+               required>
+
+        <label>Password</label>
+
+        <input type="password"
+               name="password"
+               minlength="8"
+               maxlength="128"
+               required>
+
+        <button type="submit">Create Account</button>
+
+    </form>
+
+    <p>
+        Already registered?
+
+        <a href="{{ url_for('login') }}">
+            Sign in
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}

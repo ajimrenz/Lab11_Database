@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}Academic Profile{% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">DB</div>
+            <h2>Academic Portal</h2>
+            <p>Database Management</p>
+        </div>
+
+        <div class="navigation">
+
+            {% if current_user.is_authenticated %}
+
+                <a href="{{ url_for('profile') }}">
+                    My Profile
+                </a>
+
+                <form method="POST"
+                      action="{{ url_for('logout') }}">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button class="nav-button">
+                        Logout
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <a href="{{ url_for('login') }}">
+                    Login
+                </a>
+
+                <a href="{{ url_for('register') }}">
+                    Create Account
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        <p class="sidebar-footer">
+            TUP • Electronics Engineering
+        </p>
+
+    </aside>
+
+    <main>
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>
+                    {% block heading %}
+                    Profile Management
+                    {% endblock %}
+                </h1>
+
+                <p>Lab 11 — Databases & SQL with Python</p>
+
+            </div>
+
+            <span class="database-label">SQLite</span>
+
+        </header>
+
+        {% with messages =
+            get_flashed_messages(with_categories=true) %}
+
+            {% for category, message in messages %}
+
+                <div class="flash {{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+
+
+    </main>
+
+</div>
+
+</body>
+</html>
